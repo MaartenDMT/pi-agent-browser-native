@@ -76,7 +76,7 @@ function appendTail(text: string, addition: string, maxChars: number): string {
 }
 
 function quoteWindowsPowerShellArg(value: string): string {
-	return `'${value.replace(/'/g, "''")}'`;
+	return value === "" ? `'""'` : `'${value.replace(/'/g, "''")}'`;
 }
 
 /** Exported for unit tests that lock Windows launcher argv ordering. */
